@@ -1,0 +1,945 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dentis Suarez - Sistema de Gestión Dental</title>
+    
+    <!-- Fuentes modernas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Iconos modernos -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Librerías -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/supabase@2"></script>
+    
+    <!-- Estilos Unificados -->
+    <link rel="stylesheet" href="src/styles/dentis-suarez-unified.css">
+    <link rel="stylesheet" href="src/styles/improvements.css">
+</head>
+<body>
+    <!-- Pantalla de Login Moderna -->
+    <div id="login-screen" class="login-screen">
+        <div class="login-container">
+            <!-- Lado izquierdo - Branding -->
+            <div class="login-brand">
+                <div class="brand-content">
+                    <div class="brand-logo">
+                        <div class="logo-icon">
+                            <i class="fas fa-tooth"></i>
+                        </div>
+                        <h1>Dentis Suarez</h1>
+                    </div>
+                    <p class="brand-tagline">Sistema de Gestión Dental Profesional</p>
+                    <div class="brand-features">
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Gestión completa de pacientes</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Programación inteligente de citas</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Control de inventario en tiempo real</span>
+                        </div>
+                        <div class="feature-item">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Reportes y análisis avanzados</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="brand-decoration">
+                    <div class="decoration-circle circle-1"></div>
+                    <div class="decoration-circle circle-2"></div>
+                    <div class="decoration-circle circle-3"></div>
+                </div>
+            </div>
+
+            <!-- Lado derecho - Formulario -->
+            <div class="login-form">
+                <div class="form-container">
+                    <div class="form-header">
+                        <h2>Bienvenido de vuelta</h2>
+                        <p>Inicia sesión para acceder a tu panel de control</p>
+                    </div>
+
+                    <form id="login-form" class="modern-form">
+                        <div class="form-group">
+                            <label for="username">Usuario</label>
+                            <div class="input-container">
+                                <i class="fas fa-user input-icon"></i>
+                                <input type="text" id="username" placeholder="Ingresa tu usuario" required>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="password">Contraseña</label>
+                            <div class="input-container">
+                                <i class="fas fa-lock input-icon"></i>
+                                <input type="password" id="password" placeholder="Ingresa tu contraseña" required>
+                                <button type="button" class="password-toggle">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="form-options">
+                            <label class="checkbox-container">
+                                <input type="checkbox" id="remember-me">
+                                <span class="checkmark"></span>
+                                Recordarme
+                            </label>
+                            <a href="#" class="forgot-password">¿Olvidaste tu contraseña?</a>
+                        </div>
+
+                        <button type="submit" class="btn-primary">
+                            <span>Iniciar Sesión</span>
+                            <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+
+                    <div class="demo-credentials">
+                        <div class="demo-header">
+                            <i class="fas fa-info-circle"></i>
+                            <span>Credenciales de Prueba</span>
+                        </div>
+                        <div class="demo-users">
+                            <div class="demo-user">
+                                <span class="user-role">Admin</span>
+                                <span class="user-credentials">admin / admin123</span>
+                            </div>
+                            <div class="demo-user">
+                                <span class="user-role">Doctor</span>
+                                <span class="user-credentials">doctor / doctor123</span>
+                            </div>
+                            <div class="demo-user">
+                                <span class="user-role">Secretaria</span>
+                                <span class="user-credentials">secretaria / secretaria123</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pantalla Principal -->
+    <div id="main-screen" class="main-screen">
+        <!-- Header Moderno -->
+        <header class="modern-header">
+            <div class="header-left">
+                <button id="sidebar-toggle" class="sidebar-toggle">
+                    <span class="hamburger">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </span>
+                </button>
+                <div class="header-brand">
+                    <div class="brand-icon">
+                        <i class="fas fa-tooth"></i>
+                    </div>
+                    <div class="brand-text">
+                        <h1>Dentis Suarez</h1>
+                        <span class="brand-subtitle">Management Suite</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="header-center">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" placeholder="Buscar pacientes, citas, inventario..." class="search-input" id="global-search">
+                </div>
+            </div>
+
+            <div class="header-right">
+                <button class="header-action tooltip" data-tooltip="Notificaciones" title="Notificaciones">
+                    <i class="fas fa-bell"></i>
+                    <span class="notification-badge pulse">3</span>
+                </button>
+                
+                <button class="header-action tooltip" data-tooltip="Configuración" title="Configuración">
+                    <i class="fas fa-cog"></i>
+                </button>
+
+                <div class="user-menu">
+                    <div class="user-avatar">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="Usuario" id="user-avatar-img">
+                        <div class="user-status"></div>
+                    </div>
+                    <div class="user-info">
+                        <span class="user-name" id="user-name">Dr. Juan Pérez</span>
+                        <span class="user-role" id="user-role">Doctor</span>
+                    </div>
+                    <button class="user-dropdown tooltip" data-tooltip="Menú de usuario">
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Sidebar Moderno -->
+        <aside id="sidebar" class="modern-sidebar">
+            <nav class="sidebar-nav">
+                <!-- Sección Principal -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Principal</div>
+                    <div class="nav-items">
+                        <a href="#" data-section="dashboard" class="nav-item active">
+                            <div class="nav-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <span class="nav-label">Dashboard</span>
+                            <div class="nav-indicator"></div>
+                        </a>
+
+                        <a href="#" data-section="patients" class="nav-item">
+                            <div class="nav-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <span class="nav-label">Pacientes</span>
+                            <div class="nav-badge">142</div>
+                        </a>
+
+                        <a href="#" data-section="appointments" class="nav-item">
+                            <div class="nav-icon">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                            <span class="nav-label">Citas</span>
+                            <div class="nav-badge urgent">8</div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sección Gestión -->
+                <div class="nav-section">
+                    <div class="nav-section-title">Gestión</div>
+                    <div class="nav-items">
+                        <a href="#" data-section="inventory" class="nav-item">
+                            <div class="nav-icon">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                            <span class="nav-label">Inventario</span>
+                            <div class="nav-badge warning">5</div>
+                        </a>
+
+                        <a href="#" data-section="payments" class="nav-item">
+                            <div class="nav-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <span class="nav-label">Pagos</span>
+                        </a>
+
+                        <a href="#" data-section="reports" class="nav-item">
+                            <div class="nav-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <span class="nav-label">Reportes</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Sección Sistema -->
+                <div class="nav-section admin-only">
+                    <div class="nav-section-title">Sistema</div>
+                    <div class="nav-items">
+                        <a href="#" data-section="admin" class="nav-item">
+                            <div class="nav-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <span class="nav-label">Administración</span>
+                        </a>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Footer del Sidebar -->
+            <div class="sidebar-footer">
+                <div class="system-status">
+                    <div class="status-indicator online"></div>
+                    <span>Sistema en línea</span>
+                </div>
+                <button id="logout-btn" class="logout-btn">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Cerrar Sesión</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Contenido Principal -->
+        <main class="main-content">
+            <!-- Dashboard Moderno -->
+            <section id="dashboard-section" class="content-section active">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <ol class="breadcrumb-list">
+                        <li class="breadcrumb-item">
+                            <a href="#" data-section="dashboard" class="breadcrumb-link">
+                                <i class="fas fa-home"></i>
+                                <span>Inicio</span>
+                            </a>
+                        </li>
+                        <li class="breadcrumb-separator">
+                            <i class="fas fa-chevron-right"></i>
+                        </li>
+                        <li class="breadcrumb-item active">
+                            <span>Dashboard</span>
+                        </li>
+                    </ol>
+                </nav>
+
+                <!-- Header del Dashboard -->
+                <div class="section-header">
+                    <div class="header-content">
+                        <h1 class="section-title">Dashboard</h1>
+                        <p class="section-subtitle">Resumen general del consultorio</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-secondary tooltip" data-tooltip="Exportar datos del dashboard">
+                            <i class="fas fa-download"></i>
+                            <span>Exportar</span>
+                        </button>
+                        <button class="btn-primary tooltip" data-tooltip="Crear una nueva cita">
+                            <i class="fas fa-plus"></i>
+                            <span>Nueva Cita</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Estadísticas Principales -->
+                <div class="dashboard-main-cards">
+                    <div class="dashboard-card-dentaflow">
+                        <div class="card-header-dentaflow">
+                            <div>
+                                <h3 class="card-title-dentaflow">Total Pacientes</h3>
+                                <p class="card-subtitle-dentaflow">Pacientes registrados</p>
+                            </div>
+                            <div class="card-icon-dentaflow">
+                                <i class="fas fa-users"></i>
+                            </div>
+                        </div>
+                        <div class="card-content-dentaflow">
+                            <div class="stats-card-dentaflow">
+                                <div class="stats-number-dentaflow" id="total-patients">150</div>
+                                <div class="stats-label-dentaflow">Pacientes</div>
+                                <div class="stats-change-dentaflow positive">+12% vs mes anterior</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card-dentaflow">
+                        <div class="card-header-dentaflow">
+                            <div>
+                                <h3 class="card-title-dentaflow">Citas Programadas</h3>
+                                <p class="card-subtitle-dentaflow">Citas de hoy</p>
+                            </div>
+                            <div class="card-icon-dentaflow">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                        </div>
+                        <div class="card-content-dentaflow">
+                            <div class="stats-card-dentaflow">
+                                <div class="stats-number-dentaflow" id="today-appointments">45</div>
+                                <div class="stats-label-dentaflow">Citas</div>
+                                <div class="stats-change-dentaflow positive">+8% vs mes anterior</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card-dentaflow">
+                        <div class="card-header-dentaflow">
+                            <div>
+                                <h3 class="card-title-dentaflow">Ingresos Totales</h3>
+                                <p class="card-subtitle-dentaflow">Este mes</p>
+                            </div>
+                            <div class="card-icon-dentaflow">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                        </div>
+                        <div class="card-content-dentaflow">
+                            <div class="revenue-card-dentaflow">
+                                <div class="revenue-amount-dentaflow" id="monthly-revenue">$12,500</div>
+                                <div class="revenue-period-dentaflow">Ingresos del mes</div>
+                                <div class="revenue-trend-dentaflow positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +15% vs mes anterior
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-card-dentaflow">
+                        <div class="card-header-dentaflow">
+                            <div>
+                                <h3 class="card-title-dentaflow">Stock Bajo</h3>
+                                <p class="card-subtitle-dentaflow">Items críticos</p>
+                            </div>
+                            <div class="card-icon-dentaflow">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                        </div>
+                        <div class="card-content-dentaflow">
+                            <div class="stats-card-dentaflow">
+                                <div class="stats-number-dentaflow" id="low-stock-items">8</div>
+                                <div class="stats-label-dentaflow">Items</div>
+                                <div class="stats-change-dentaflow negative">Requiere atención</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Contenido Principal del Dashboard -->
+                <div class="dashboard-content">
+                    <!-- Citas Próximas -->
+                    <div class="dashboard-card-dentaflow">
+                        <div class="card-header-dentaflow">
+                            <div>
+                                <h3 class="card-title-dentaflow">Citas Próximas</h3>
+                                <p class="card-subtitle-dentaflow">Agenda de hoy</p>
+                            </div>
+                            <div class="card-icon-dentaflow">
+                                <i class="fas fa-calendar-check"></i>
+                            </div>
+                        </div>
+                        <div class="card-content-dentaflow">
+                            <div class="appointments-card-dentaflow">
+                                <div class="appointment-item-dentaflow">
+                                    <div class="appointment-time-dentaflow">10:30 AM</div>
+                                    <div class="appointment-patient-dentaflow">María González</div>
+                                    <div class="appointment-type-dentaflow">Limpieza dental</div>
+                                    <div class="appointment-status-dentaflow confirmed">Confirmada</div>
+                                </div>
+                                <div class="appointment-item-dentaflow">
+                                    <div class="appointment-time-dentaflow">11:15 AM</div>
+                                    <div class="appointment-patient-dentaflow">Carlos Rodríguez</div>
+                                    <div class="appointment-type-dentaflow">Consulta general</div>
+                                    <div class="appointment-status-dentaflow pending">Pendiente</div>
+                                </div>
+                                <div class="appointment-item-dentaflow">
+                                    <div class="appointment-time-dentaflow">2:00 PM</div>
+                                    <div class="appointment-patient-dentaflow">Laura Martínez</div>
+                                    <div class="appointment-type-dentaflow">Endodoncia</div>
+                                    <div class="appointment-status-dentaflow confirmed">Confirmada</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Resumen Diario -->
+                    <div class="dashboard-card-dentaflow">
+                        <div class="card-header-dentaflow">
+                            <div>
+                                <h3 class="card-title-dentaflow">Resumen Diario</h3>
+                                <p class="card-subtitle-dentaflow">Ingresos de hoy</p>
+                            </div>
+                            <div class="card-icon-dentaflow">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="card-content-dentaflow">
+                            <div class="revenue-card-dentaflow">
+                                <div class="revenue-amount-dentaflow">$2,500</div>
+                                <div class="revenue-period-dentaflow">Ingresos de hoy</div>
+                                <div class="revenue-trend-dentaflow positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    +25% vs ayer
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Inventario -->
+                    <div class="dashboard-card-dentaflow">
+                        <div class="card-header-dentaflow">
+                            <div>
+                                <h3 class="card-title-dentaflow">Inventario</h3>
+                                <p class="card-subtitle-dentaflow">Stock disponible</p>
+                            </div>
+                            <div class="card-icon-dentaflow">
+                                <i class="fas fa-boxes"></i>
+                            </div>
+                        </div>
+                        <div class="card-content-dentaflow">
+                            <div class="inventory-card-dentaflow">
+                                <div class="inventory-item-dentaflow">
+                                    <span class="inventory-name-dentaflow">Anestesia Local</span>
+                                    <span class="inventory-stock-dentaflow available">15 unidades</span>
+                                </div>
+                                <div class="inventory-item-dentaflow">
+                                    <span class="inventory-name-dentaflow">Guantes M</span>
+                                    <span class="inventory-stock-dentaflow low">5 unidades</span>
+                                </div>
+                                <div class="inventory-item-dentaflow">
+                                    <span class="inventory-name-dentaflow">Brackets Metálicos</span>
+                                    <span class="inventory-stock-dentaflow available">150 unidades</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Alertas -->
+                    <div class="dashboard-card-dentaflow">
+                        <div class="card-header-dentaflow">
+                            <div>
+                                <h3 class="card-title-dentaflow">Alertas</h3>
+                                <p class="card-subtitle-dentaflow">Atención requerida</p>
+                            </div>
+                            <div class="card-icon-dentaflow">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                        </div>
+                        <div class="card-content-dentaflow">
+                            <div class="alerts-card-dentaflow">
+                                <div class="alert-item-dentaflow">
+                                    <div class="alert-icon-dentaflow">
+                                        <i class="fas fa-exclamation"></i>
+                                    </div>
+                                    <div class="alert-content-dentaflow">
+                                        <div class="alert-title-dentaflow">Stock Bajo</div>
+                                        <div class="alert-description-dentaflow">Guantes M - Solo 5 unidades</div>
+                                    </div>
+                                </div>
+                                <div class="alert-item-dentaflow">
+                                    <div class="alert-icon-dentaflow">
+                                        <i class="fas fa-calendar-times"></i>
+                                    </div>
+                                    <div class="alert-content-dentaflow">
+                                        <div class="alert-title-dentaflow">Cita Cancelada</div>
+                                        <div class="alert-description-dentaflow">Juan Pérez - 3:00 PM</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sección de Inventario -->
+            <section id="inventory-section" class="content-section">
+                <!-- Breadcrumbs -->
+                <nav class="breadcrumbs">
+                    <ol class="breadcrumb-list">
+                        <li class="breadcrumb-item">
+                            <a href="#" data-section="dashboard" class="breadcrumb-link">
+                                <i class="fas fa-home"></i>
+                                <span>Inicio</span>
+                            </a>
+                        </li>
+                        <li class="breadcrumb-separator">
+                            <i class="fas fa-chevron-right"></i>
+                        </li>
+                        <li class="breadcrumb-item active">
+                            <span>Inventario</span>
+                        </li>
+                    </ol>
+                </nav>
+
+                <!-- Header del Inventario -->
+                <div class="section-header">
+                    <div class="header-content">
+                        <h1 class="section-title">Gestión de Inventario</h1>
+                        <p class="section-subtitle">Administra el stock de productos y materiales</p>
+                    </div>
+                    <div class="header-actions">
+                        <button class="btn-secondary tooltip" data-tooltip="Exportar inventario">
+                            <i class="fas fa-download"></i>
+                            <span>Exportar</span>
+                        </button>
+                        <button class="btn-primary tooltip" data-tooltip="Agregar nuevo producto">
+                            <i class="fas fa-plus"></i>
+                            <span>Nuevo Item</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Estadísticas de Inventario -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h4>TOTAL ITEMS</h4>
+                            <div class="stat-icon blue">
+                                <i class="fas fa-box"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="total-items">3</div>
+                        <div class="stat-change positive">
+                            <span>+2 este mes</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h4>EN STOCK</h4>
+                            <div class="stat-icon green">
+                                <i class="fas fa-check-circle"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="in-stock">0</div>
+                        <div class="stat-change positive">
+                            <span>Disponibles</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h4>STOCK BAJO</h4>
+                            <div class="stat-icon orange">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="low-stock">0</div>
+                        <div class="stat-change negative">
+                            <span>Requiere atención</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-header">
+                            <h4>VALOR TOTAL</h4>
+                            <div class="stat-icon gray">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                        </div>
+                        <div class="stat-value" id="total-value">$NaN</div>
+                        <div class="stat-change">
+                            <span>Inventario total</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filtros Avanzados -->
+                <div class="filters-section">
+                    <div class="filters-header">
+                        <h3>
+                            <i class="fas fa-filter"></i>
+                            Filtros Avanzados
+                        </h3>
+                        <button class="btn-secondary">
+                            <i class="fas fa-times"></i>
+                            Limpiar Filtros
+                        </button>
+                    </div>
+                    <div class="filters-grid">
+                        <div class="filter-group">
+                            <label>Categoría</label>
+                            <select id="category-filter">
+                                <option value="">Todas las categorías</option>
+                                <option value="medicamentos">Medicamentos</option>
+                                <option value="instrumentos">Instrumentos</option>
+                                <option value="materiales">Materiales</option>
+                                <option value="equipos">Equipos</option>
+                                <option value="consumibles">Consumibles</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Estado</label>
+                            <select id="status-filter">
+                                <option value="">Todos los estados</option>
+                                <option value="available">Disponible</option>
+                                <option value="low">Stock Bajo</option>
+                                <option value="out">Agotado</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Proveedor</label>
+                            <select id="supplier-filter">
+                                <option value="">Todos los proveedores</option>
+                            </select>
+                        </div>
+                        <div class="filter-group">
+                            <label>Precio Mínimo</label>
+                            <input type="number" id="min-price" placeholder="0.00" step="0.01">
+                        </div>
+                        <div class="filter-group">
+                            <label>Precio Máximo</label>
+                            <input type="number" id="max-price" placeholder="9999.99" step="0.01">
+                        </div>
+                        <div class="filter-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="low-stock-only">
+                                <span>Solo Stock Bajo</span>
+                            </label>
+                        </div>
+                    </div>
+                    <div class="filters-results">
+                        <span id="results-count">3 items encontrados</span>
+                    </div>
+                </div>
+
+                <!-- Tabla de Inventario -->
+                <div class="inventory-table-section">
+                    <div class="table-header">
+                        <div class="search-container">
+                            <i class="fas fa-search"></i>
+                            <input type="text" id="inventory-search" placeholder="Buscar items...">
+                        </div>
+                        <div class="view-controls">
+                            <button class="view-btn active" data-view="list">
+                                <i class="fas fa-list"></i>
+                            </button>
+                            <button class="view-btn" data-view="grid">
+                                <i class="fas fa-th"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="table-container">
+                        <table class="inventory-table">
+                            <thead>
+                                <tr>
+                                    <th class="sortable" data-sort="name">
+                                        PRODUCTO <i class="fas fa-sort-up"></i>
+                                    </th>
+                                    <th class="sortable" data-sort="category">CATEGORÍA</th>
+                                    <th class="sortable" data-sort="quantity">STOCK</th>
+                                    <th class="sortable" data-sort="price">PRECIO</th>
+                                    <th class="sortable" data-sort="status">ESTADO</th>
+                                    <th>ACCIONES</th>
+                                </tr>
+                            </thead>
+                            <tbody id="inventory-table-body">
+                                <tr>
+                                    <td>
+                                        <div class="product-info">
+                                            <div class="product-avatar">A</div>
+                                            <div class="product-details">
+                                                <div class="product-name">Alambres Rectangulares</div>
+                                                <div class="product-category">Alambres</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Alambres</td>
+                                    <td>30</td>
+                                    <td>$0.00</td>
+                                    <td><span class="status-badge low">LOW</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn edit" title="Editar">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="action-btn delete" title="Eliminar">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="product-info">
+                                            <div class="product-avatar">B</div>
+                                            <div class="product-details">
+                                                <div class="product-name">Brackets Metálicos</div>
+                                                <div class="product-category">Brackets</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Brackets</td>
+                                    <td>150</td>
+                                    <td>$0.00</td>
+                                    <td><span class="status-badge available">AVAILABLE</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn edit" title="Editar">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="action-btn delete" title="Eliminar">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="product-info">
+                                            <div class="product-avatar">R</div>
+                                            <div class="product-details">
+                                                <div class="product-name">Retenedores Hawley</div>
+                                                <div class="product-category">Retenedores</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td>Retenedores</td>
+                                    <td>5</td>
+                                    <td>$0.00</td>
+                                    <td><span class="status-badge low">LOW</span></td>
+                                    <td>
+                                        <div class="action-buttons">
+                                            <button class="action-btn edit" title="Editar">
+                                                <i class="fas fa-edit"></i>
+                                            </button>
+                                            <button class="action-btn delete" title="Eliminar">
+                                                <i class="fas fa-trash"></i>
+                                            </button>
+                                        </div>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Otras secciones -->
+            <section id="patients-section" class="content-section"></section>
+            <section id="appointments-section" class="content-section"></section>
+            <section id="payments-section" class="content-section"></section>
+            <section id="reports-section" class="content-section"></section>
+            <section id="admin-section" class="content-section"></section>
+        </main>
+    </div>
+
+    <!-- Modales Modernos -->
+    <!-- Notificaciones Modernas -->
+    <div id="notifications" class="notifications-container"></div>
+
+    <!-- Modal Overlay -->
+    <div id="modal-overlay" class="modal-overlay">
+        <div id="modal-content" class="modal-content">
+            <!-- El contenido del modal se inserta aquí dinámicamente -->
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="loading-overlay">
+        <div class="loading-spinner">
+            <div class="spinner"></div>
+            <p>Cargando...</p>
+        </div>
+    </div>
+
+    <!-- Scripts Modulares -->
+    <!-- Configuración Global -->
+    <script>
+        // Configuración de la aplicación
+        const APP_CONFIG = {
+            name: 'Dentis Suarez',
+            version: '2.0.0',
+            timeout: 30 * 60 * 1000, // 30 minutos
+            itemsPerPage: 10,
+            dateFormat: 'DD/MM/YYYY'
+        };
+
+        // Roles de usuario
+        const USER_ROLES = {
+            'admin': 'Administrador',
+            'doctor': 'Doctor',
+            'secretary': 'Recepción'
+        };
+
+        // Usuarios de prueba
+        const DEMO_USERS = {
+            admin: {
+                username: 'admin',
+                password: 'admin123',
+                role: 'admin',
+                name: 'Administrador'
+            },
+            doctor: {
+                username: 'doctor',
+                password: 'doctor123',
+                role: 'doctor',
+                name: 'Dr. García'
+            },
+            secretary: {
+                username: 'recepcion',
+                password: 'recepcion123',
+                role: 'secretary',
+                name: 'María López'
+            }
+        };
+    </script>
+    
+    <!-- Core Systems -->
+    <script src="src/core/ConfigManager.js"></script>
+    <script src="src/core/ErrorManager.js"></script>
+    <script src="src/core/StateManager.js"></script>
+    <script src="src/core/ValidatorService.js"></script>
+    <script src="src/core/SanitizerService.js"></script>
+    <script src="src/core/NotificationService.js"></script>
+    <script src="src/core/ModalManager.js"></script>
+    <script src="src/core/AuthManager.js"></script>
+    <script src="src/core/Router.js"></script>
+    <script src="src/core/AppInitializer.js"></script>
+    <script src="src/core/IntegrationService.js"></script>
+    
+    <!-- Assets -->
+    <script src="src/assets/AssetsManager.js"></script>
+    
+    <!-- Components -->
+    <script src="src/components/Button.js"></script>
+    <script src="src/components/Card.js"></script>
+    <script src="src/components/Input.js"></script>
+    
+    <!-- Pages -->
+    <script src="src/pages/LoginPage.js"></script>
+    <script src="src/pages/DashboardPage.js"></script>
+    
+    <!-- Services -->
+    <script src="src/services/database.js"></script>
+    <script src="src/services/database-fallback.js"></script>
+    <script src="src/services/patients.js"></script>
+    <script src="src/services/appointments.js"></script>
+    <script src="src/services/inventory.js"></script>
+    <script src="src/services/payments.js"></script>
+    <script src="src/services/reports.js"></script>
+    <script src="src/services/admin.js"></script>
+    <script src="src/services/dashboard.js"></script>
+    <script src="src/services/app.js"></script>
+    
+    <!-- Utilities -->
+    <script src="src/utils/UtilsManager.js"></script>
+    
+    <!-- Inicialización Principal -->
+    <script>
+        // Esperar a que todos los scripts se carguen
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🚀 Iniciando aplicación Dentis Suarez...');
+            
+            // Verificar que todas las dependencias estén cargadas
+            const requiredSystems = [
+                'config', 'errorManager', 'stateManager', 'validatorService',
+                'sanitizerService', 'notificationService', 'modalManager', 
+                'authManager', 'router', 'utils', 'appInitializer'
+            ];
+            
+            const missingSystems = requiredSystems.filter(system => 
+                typeof window[system] === 'undefined'
+            );
+            
+            if (missingSystems.length > 0) {
+                console.error('❌ Sistemas faltantes:', missingSystems);
+                alert('Error: Sistemas faltantes - ' + missingSystems.join(', '));
+                return;
+            }
+            
+            // Inicializar la aplicación
+            window.appInitializer.init()
+                .then(() => {
+                    console.log('✅ Aplicación inicializada correctamente');
+                    
+                    // Inicializar página de login
+                    if (window.loginPage) {
+                        console.log('🔐 Página de login inicializada');
+                    }
+                    
+                    // Mostrar pantalla de login por defecto
+                    const loginScreen = document.getElementById('login-screen');
+                    const mainScreen = document.getElementById('main-screen');
+                    
+                    if (loginScreen && mainScreen) {
+                        loginScreen.style.display = 'flex';
+                        mainScreen.style.display = 'none';
+                    }
+                })
+                .catch(error => {
+                    console.error('❌ Error crítico en la inicialización:', error);
+                    alert('Error de inicialización: ' + error.message);
+                });
+        });
+    </script>
