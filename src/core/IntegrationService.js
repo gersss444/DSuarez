@@ -19,7 +19,7 @@ class IntegrationService {
     }
 
     init() {
-        console.log('🔗 IntegrationService inicializado');
+        console.log('IntegrationService inicializado');
         this.setupGlobalHelpers();
     }
 
@@ -327,7 +327,7 @@ class IntegrationService {
             throw new Error('Error de conexión simulado');
         }
         
-        console.log(`💾 Datos guardados: ${type}`, data);
+        console.log(`Datos guardados: ${type}`, data);
     }
 
     /**
@@ -454,4 +454,4 @@ window.integrationService = new IntegrationService();
 // Exportar para uso global
 window.IntegrationService = IntegrationService;
 
-console.log('🔗 IntegrationService cargado y listo');
+console.log('IntegrationService cargado y listo');

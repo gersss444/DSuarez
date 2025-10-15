@@ -18,7 +18,7 @@ class NotificationService {
         this.createContainer();
         this.setupEventListeners();
         this.loadSettings();
-        console.log('🔔 NotificationService inicializado');
+        console.log('NotificationService inicializado');
     }
 
     /**
@@ -419,12 +419,12 @@ class NotificationService {
      */
     getIcon(type) {
         const icons = {
-            success: '✅',
-            error: '❌',
-            warning: '⚠️',
-            info: 'ℹ️'
+            success: '✓',
+            error: '✗',
+            warning: '!',
+            info: 'i'
         };
-        return icons[type] || 'ℹ️';
+        return icons[type] || 'i';
     }
 
     /**
@@ -631,4 +631,4 @@ window.notificationService = new NotificationService();
 // Exportar para uso global
 window.NotificationService = NotificationService;
 
-console.log('🔔 NotificationService cargado y listo');
+console.log('NotificationService cargado y listo');

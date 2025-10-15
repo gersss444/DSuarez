@@ -28,7 +28,7 @@ class AppInitializer {
      */
     async _performInit() {
         try {
-            console.log('🚀 Iniciando Dentis Suarez...');
+            console.log('Iniciando Dentis Suarez...');
 
             // 1. Verificar dependencias críticas
             await this._checkDependencies();
@@ -52,13 +52,13 @@ class AppInitializer {
             await this._verifyFunctionality();
 
             this.initialized = true;
-            console.log('✅ Dentis Suarez inicializado correctamente');
+            console.log('Dentis Suarez inicializado correctamente');
 
             // Disparar evento de inicialización
             this._dispatchInitEvent();
 
         } catch (error) {
-            console.error('❌ Error al inicializar Dentis Suarez:', error);
+            console.error('Error al inicializar Dentis Suarez:', error);
             this._handleInitError(error);
             throw error;
         }
@@ -68,7 +68,7 @@ class AppInitializer {
      * Verificar dependencias críticas
      */
     async _checkDependencies() {
-        console.log('🔍 Verificando dependencias...');
+        console.log('Verificando dependencias...');
 
         const dependencies = [
             { name: 'Chart.js', check: () => typeof Chart !== 'undefined' },
@@ -82,14 +82,14 @@ class AppInitializer {
             }
         }
 
-        console.log('✅ Dependencias verificadas');
+        console.log('Dependencias verificadas');
     }
 
     /**
      * Inicializar sistemas core
      */
     async _initCoreSystems() {
-        console.log('⚙️ Inicializando sistemas core...');
+        console.log('Inicializando sistemas core...');
 
         // Verificar que los sistemas core estén disponibles
         const coreSystems = [
@@ -115,47 +115,47 @@ class AppInitializer {
 
         // Inicializar configuración
         if (window.config) {
-            console.log('📋 Configuración inicializada');
+            console.log('Configuración inicializada');
         }
 
         // Inicializar manejo de errores
         if (window.errorManager) {
-            console.log('🛡️ Manejo de errores inicializado');
+            console.log('Manejo de errores inicializado');
         }
 
         // Inicializar estado centralizado
         if (window.stateManager) {
-            console.log('📊 StateManager inicializado');
+            console.log('StateManager inicializado');
         }
 
         // Inicializar validaciones
         if (window.validatorService) {
-            console.log('✅ ValidatorService inicializado');
+            console.log('ValidatorService inicializado');
         }
 
         // Inicializar sanitización
         if (window.sanitizerService) {
-            console.log('🛡️ SanitizerService inicializado');
+            console.log('SanitizerService inicializado');
         }
 
         // Inicializar notificaciones
         if (window.notificationService) {
-            console.log('🔔 NotificationService inicializado');
+            console.log('NotificationService inicializado');
         }
 
         // Inicializar modales
         if (window.modalManager) {
-            console.log('🪟 Sistema de modales inicializado');
+            console.log('Sistema de modales inicializado');
         }
 
-        console.log('✅ Sistemas core inicializados');
+        console.log('Sistemas core inicializados');
     }
 
     /**
      * Configurar utilidades
      */
     async _setupUtilities() {
-        console.log('🔧 Configurando utilidades...');
+        console.log('Configurando utilidades...');
 
         if (window.utils) {
             // Configurar locale según configuración
@@ -165,7 +165,7 @@ class AppInitializer {
             // Configurar moneda
             window.utils.setCurrency('USD');
 
-            console.log('✅ Utilidades configuradas');
+            console.log('Utilidades configuradas');
         } else {
             throw new Error('Sistema de utilidades no disponible');
         }
@@ -175,14 +175,14 @@ class AppInitializer {
      * Configurar manejo de errores
      */
     async _setupErrorHandling() {
-        console.log('🛡️ Configurando manejo de errores...');
+        console.log('Configurando manejo de errores...');
 
         if (window.errorManager) {
             // Configurar nivel de log según configuración
             const logLevel = window.config?.get('logging.level', 'info');
             window.errorManager.setLogLevel(logLevel);
 
-            console.log('✅ Manejo de errores configurado');
+            console.log('Manejo de errores configurado');
         }
     }
 
@@ -190,7 +190,7 @@ class AppInitializer {
      * Inicializar interfaz de usuario
      */
     async _initUI() {
-        console.log('🎨 Inicializando interfaz de usuario...');
+        console.log('Inicializando interfaz de usuario...');
 
         // Aplicar tema
         const theme = window.config?.get('ui.theme', 'light');
@@ -204,14 +204,14 @@ class AppInitializer {
         const sidebarCollapsed = window.config?.get('ui.sidebarCollapsed', false);
         this._configureSidebar(sidebarCollapsed);
 
-        console.log('✅ Interfaz de usuario inicializada');
+        console.log('Interfaz de usuario inicializada');
     }
 
     /**
      * Configurar eventos globales
      */
     async _setupGlobalEvents() {
-        console.log('📡 Configurando eventos globales...');
+        console.log('Configurando eventos globales...');
 
         // Evento de cambio de configuración
         window.addEventListener('configChange', (event) => {
@@ -228,14 +228,14 @@ class AppInitializer {
             this._applyLanguage(event.detail.language);
         });
 
-        console.log('✅ Eventos globales configurados');
+        console.log('Eventos globales configurados');
     }
 
     /**
      * Verificar funcionalidad
      */
     async _verifyFunctionality() {
-        console.log('🔍 Verificando funcionalidad...');
+        console.log('Verificando funcionalidad...');
 
         const checks = [
             { name: 'Login Screen', check: () => document.getElementById('login-screen') },
@@ -246,13 +246,13 @@ class AppInitializer {
 
         for (const check of checks) {
             if (!check.check()) {
-                console.warn(`⚠️ Verificación fallida: ${check.name}`);
+                console.warn(`Verificación fallida: ${check.name}`);
             } else {
-                console.log(`✅ ${check.name} verificado`);
+                console.log(`${check.name} verificado`);
             }
         }
 
-        console.log('✅ Funcionalidad verificada');
+        console.log('Funcionalidad verificada');
     }
 
     /**

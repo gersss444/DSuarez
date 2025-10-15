@@ -899,7 +899,7 @@
     <script>
         // Esperar a que todos los scripts se carguen
         document.addEventListener('DOMContentLoaded', () => {
-            console.log('🚀 Iniciando aplicación Dentis Suarez...');
+            console.log('Iniciando aplicación Dentis Suarez...');
             
             // Verificar que todas las dependencias estén cargadas
             const requiredSystems = [
@@ -913,7 +913,7 @@
             );
             
             if (missingSystems.length > 0) {
-                console.error('❌ Sistemas faltantes:', missingSystems);
+                console.error('Sistemas faltantes:', missingSystems);
                 alert('Error: Sistemas faltantes - ' + missingSystems.join(', '));
                 return;
             }
@@ -921,11 +921,11 @@
             // Inicializar la aplicación
             window.appInitializer.init()
                 .then(() => {
-                    console.log('✅ Aplicación inicializada correctamente');
+                    console.log('Aplicación inicializada correctamente');
                     
                     // Inicializar página de login
                     if (window.loginPage) {
-                        console.log('🔐 Página de login inicializada');
+                        console.log('Página de login inicializada');
                     }
                     
                     // Mostrar pantalla de login por defecto
@@ -938,7 +938,7 @@
                     }
                 })
                 .catch(error => {
-                    console.error('❌ Error crítico en la inicialización:', error);
+                    console.error('Error crítico en la inicialización:', error);
                     alert('Error de inicialización: ' + error.message);
                 });
         });

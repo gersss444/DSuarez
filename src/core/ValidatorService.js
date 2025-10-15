@@ -17,7 +17,7 @@ class ValidatorService {
         // Registrar validadores personalizados
         this.registerCustomValidators();
         
-        console.log('✅ ValidatorService inicializado');
+        console.log('ValidatorService inicializado');
     }
 
     /**
@@ -276,7 +276,7 @@ class ValidatorService {
      */
     registerSchema(name, schema) {
         this.schemas.set(name, schema);
-        console.log(`📋 Esquema registrado: ${name}`);
+        console.log(`Esquema registrado: ${name}`);
     }
 
     /**
@@ -286,7 +286,7 @@ class ValidatorService {
      */
     registerCustomValidator(name, validator) {
         this.customValidators.set(name, validator);
-        console.log(`🔧 Validador personalizado registrado: ${name}`);
+        console.log(`Validador personalizado registrado: ${name}`);
     }
 
     /**
@@ -690,4 +690,4 @@ window.validatorService = new ValidatorService();
 // Exportar para uso global
 window.ValidatorService = ValidatorService;
 
-console.log('✅ ValidatorService cargado y listo');
+console.log('ValidatorService cargado y listo');

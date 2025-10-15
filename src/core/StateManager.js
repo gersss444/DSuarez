@@ -89,7 +89,7 @@ class StateManager {
         // Configurar métricas de rendimiento
         this.setupPerformanceTracking();
         
-        console.log('📊 StateManager inicializado');
+        console.log('StateManager inicializado');
     }
 
     /**
@@ -126,7 +126,7 @@ class StateManager {
         // Persistir cambios críticos
         this.persistCriticalChanges(path, value);
         
-        console.log(`📊 Estado actualizado: ${path}`, { oldValue, newValue: value });
+        console.log(`Estado actualizado: ${path}`, { oldValue, newValue: value });
     }
 
     /**
@@ -268,7 +268,7 @@ class StateManager {
         const lastChange = this.history.pop();
         this.setState(lastChange.path, lastChange.oldValue, true);
         
-        console.log('↩️ Cambio deshecho:', lastChange.path);
+        console.log('Cambio deshecho:', lastChange.path);
         return true;
     }
 
@@ -350,7 +350,7 @@ class StateManager {
             };
             
             localStorage.setItem('app_state', JSON.stringify(stateToSave));
-            console.log('💾 Estado guardado en localStorage');
+            console.log('Estado guardado en localStorage');
         } catch (error) {
             console.error('Error al guardar estado:', error);
         }
@@ -367,7 +367,7 @@ class StateManager {
                 
                 // Fusionar estado guardado con estado por defecto
                 this.state = this.mergeDeep(this.state, parsedState);
-                console.log('📂 Estado cargado desde localStorage');
+                console.log('Estado cargado desde localStorage');
             }
         } catch (error) {
             console.error('Error al cargar estado:', error);
@@ -441,7 +441,7 @@ class StateManager {
             localStorage.removeItem('app_state');
         }
         
-        console.log('🔄 Estado reseteado');
+        console.log('Estado reseteado');
     }
 
     /**
@@ -508,4 +508,4 @@ window.stateManager = new StateManager();
 // Exportar para uso global
 window.StateManager = StateManager;
 
-console.log('📊 StateManager cargado y listo');
+console.log('StateManager cargado y listo');

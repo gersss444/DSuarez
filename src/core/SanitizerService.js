@@ -21,7 +21,7 @@ class SanitizerService {
     }
 
     init() {
-        console.log('🛡️ SanitizerService inicializado');
+        console.log('SanitizerService inicializado');
     }
 
     /**
@@ -538,4 +538,4 @@ window.sanitizerService = new SanitizerService();
 // Exportar para uso global
 window.SanitizerService = SanitizerService;
 
-console.log('🛡️ SanitizerService cargado y listo');
+console.log('SanitizerService cargado y listo');
